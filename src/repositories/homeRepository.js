@@ -1,6 +1,5 @@
 import colors from "../assets/colors/colors.json";
 import logo from "../assets/images/logo-stella-maris.png";
-import logoHeader from "../assets/images/logo-stella-maris-header.png";
 import iconInstagram from "../assets/images/icon-instagram.png";
 import iconYoutube from "../assets/images/icon-youtube.png";
 import iconFacebook from "../assets/images/icon-facebook.png";
@@ -35,7 +34,6 @@ import cerita10 from "../assets/images/cerita-10.png";
  */
 export const reservedAssetFilenames = {
   logo: "logo-stella-maris.png",
-  logoHeader: "logo-stella-maris-header.png",
   iconInstagram: "icon-instagram.png",
   iconYoutube: "icon-youtube.png",
   iconFacebook: "icon-facebook.png",
@@ -99,7 +97,6 @@ export function getHomePage() {
     colors: getBrandColors(),
     assets: {
       logo,
-      logoHeader,
       iconArrowDown,
       homeBanner,
       homeTentangKami,

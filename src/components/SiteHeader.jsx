@@ -71,14 +71,21 @@ export default function SiteHeader({ labels, page }) {
             href={page.homeHref}
             className="flex items-center no-underline"
             onClick={handleBrandClick}
+            aria-label={`${labels.brandName} ${labels.brandParish}`}
             data-testid="brand-home-link"
           >
             <img
-              src={page.assets.logoHeader}
-              alt={labels.brandAlt}
-              className="h-11 w-auto object-contain"
-              data-filename="logo-stella-maris-header.png"
+              src={page.assets.logo}
+              alt=""
+              className="h-12 w-12 object-contain"
+              data-filename="logo-stella-maris.png"
             />
+            <span className="ml-2 flex flex-col justify-center text-[var(--color-black)]">
+              <span className="text-[15px] font-bold leading-tight">{labels.brandName}</span>
+              <span className="mt-0.5 text-[11px] font-semibold tracking-[0.16em]">
+                {labels.brandParish}
+              </span>
+            </span>
           </a>
 
           <button
