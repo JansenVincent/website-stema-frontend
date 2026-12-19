@@ -1,5 +1,6 @@
 import colors from "../assets/colors/colors.json";
 import logo from "../assets/images/logo-stella-maris.png";
+import logoHeader from "../assets/images/logo-stella-maris-header.png";
 import iconInstagram from "../assets/images/icon-instagram.png";
 import iconYoutube from "../assets/images/icon-youtube.png";
 import iconFacebook from "../assets/images/icon-facebook.png";
@@ -34,6 +35,7 @@ import cerita10 from "../assets/images/cerita-10.png";
  */
 export const reservedAssetFilenames = {
   logo: "logo-stella-maris.png",
+  logoHeader: "logo-stella-maris-header.png",
   iconInstagram: "icon-instagram.png",
   iconYoutube: "icon-youtube.png",
   iconFacebook: "icon-facebook.png",
@@ -90,7 +92,6 @@ export function getBrandColors() {
 
 /**
  * Load homepage content and asset URLs.
- * Social href values stay empty until parish account URLs are configured.
  * @returns {object} Homepage view model consumed by the UI.
  */
 export function getHomePage() {
@@ -98,6 +99,7 @@ export function getHomePage() {
     colors: getBrandColors(),
     assets: {
       logo,
+      logoHeader,
       iconArrowDown,
       homeBanner,
       homeTentangKami,
@@ -108,12 +110,26 @@ export function getHomePage() {
       iconJadwalBahasa,
     },
     socialLinks: [
-      { id: "instagram", icon: iconInstagram, href: "", labelKey: "socialInstagram" },
-      { id: "youtube", icon: iconYoutube, href: "", labelKey: "socialYoutube" },
-      { id: "facebook", icon: iconFacebook, href: "", labelKey: "socialFacebook" },
+      {
+        id: "instagram",
+        icon: iconInstagram,
+        href: "https://www.instagram.com/stellamarispluit",
+        labelKey: "socialInstagram",
+      },
+      {
+        id: "youtube",
+        icon: iconYoutube,
+        href: "https://www.youtube.com/@StellaMarisPluit",
+        labelKey: "socialYoutube",
+      },
+      {
+        id: "facebook",
+        icon: iconFacebook,
+        href: "https://www.facebook.com/stellamarispluit",
+        labelKey: "socialFacebook",
+      },
     ],
     navigation: [
-      { id: "beranda", href: "#beranda", labelKey: "navBeranda" },
       {
         id: "paroki",
         href: "#tentang",
@@ -123,8 +139,15 @@ export function getHomePage() {
           { href: "#tentang", labelKey: "navParokiTentang" },
         ],
       },
-      { id: "jadwal", href: "#jadwal", labelKey: "navJadwal" },
-      { id: "bulletin", href: "#pengumuman", labelKey: "navBulletin" },
+      {
+        id: "misa-sakramen",
+        href: "#jadwal",
+        labelKey: "navMisaSakramen",
+        children: [
+          { href: "#jadwal", labelKey: "navJadwal" },
+          { href: "#pelayanan", labelKey: "navPelayananSakramen" },
+        ],
+      },
       {
         id: "pelayanan",
         href: "#pelayanan",
@@ -135,7 +158,18 @@ export function getHomePage() {
           { href: "#pelayanan", labelKey: "navPelayananLiturgi" },
         ],
       },
-      { id: "kontak", href: "#kontak", labelKey: "navKontak" },
+      {
+        id: "komunitas",
+        href: "#cerita",
+        labelKey: "navKomunitas",
+        children: [{ href: "#cerita", labelKey: "navKomunitasCerita" }],
+      },
+      {
+        id: "kunjungi",
+        href: "#kontak",
+        labelKey: "navKunjungi",
+        children: [{ href: "#kontak", labelKey: "navKontak" }],
+      },
     ],
     schedule: [
       {
@@ -204,8 +238,6 @@ export function getHomePage() {
       embedUrl:
         "https://maps.google.com/maps?q=Catholic%20Church%20Of%20Stella%20Maris%20Pluit&z=16&output=embed",
     },
-    contact: {
-      phoneHref: "tel:+62216691642",
-    },
+    homeHref: "/",
   };
 }

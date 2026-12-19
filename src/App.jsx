@@ -8,7 +8,7 @@ import { getHomePage } from "./repositories/homeRepository.js";
  * @returns {JSX.Element} The parish homepage.
  */
 export default function App() {
-  const [locale, setLocale] = useState(getDefaultLocale);
+  const [locale] = useState(getDefaultLocale);
   const labels = useMemo(() => getLabels(locale), [locale]);
   const page = useMemo(() => getHomePage(), []);
 
@@ -17,12 +17,5 @@ export default function App() {
     document.title = labels.siteTitle;
   }, [locale, labels.siteTitle]);
 
-  return (
-    <HomePage
-      locale={locale}
-      labels={labels}
-      page={page}
-      onLocaleChange={setLocale}
-    />
-  );
+  return <HomePage labels={labels} page={page} />;
 }

@@ -110,7 +110,7 @@ body {
 }
 
 .home-section {
-  scroll-margin-top: var(--site-header-height);
+  scroll-margin-top: 0;
 }
 
 @media (min-width: 1024px) {

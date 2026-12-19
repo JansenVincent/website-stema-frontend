@@ -1,6 +1,5 @@
 /**
  * Render the three parish social icons in Instagram, YouTube, Facebook order.
- * Empty href values stay visible and do not navigate to an invented account.
  * @param {object} props Component props.
  * @param {Array<{id: string, icon: string, href: string, labelKey: string}>} props.links Social link records.
  * @param {Record<string, string>} props.labels Localized labels.
