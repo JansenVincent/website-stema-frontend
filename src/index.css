@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-LightItalic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-MediumItalic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-SemiBoldItalic.ttf") format("truetype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rosario";
+  src: url("./assets/fonts/Rosario-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --color-primary-blue: #183897;
+  --color-white: #ffffff;
+  --color-primary-label: #231f20;
+  --color-black: #000000;
+  --site-header-height: 7.25rem;
+  --section-peek: 3.25rem;
+  font-family: "Rosario", sans-serif;
+  color: var(--color-primary-label);
+  background: var(--color-white);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--site-header-height);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Rosario", sans-serif;
+  color: var(--color-primary-label);
+  background: var(--color-white);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+.home-section {
+  scroll-margin-top: var(--site-header-height);
+}
+
+@media (min-width: 1024px) {
+  .home-section {
+    min-height: calc(100svh - var(--site-header-height) - var(--section-peek));
+  }
+}
