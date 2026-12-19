@@ -56,7 +56,9 @@ export default function SiteHeader({ labels, page }) {
             <a href="#kontak" className="text-white no-underline">
               {labels.headerSecretariat}
             </a>
-            <span aria-hidden="true"> | </span>
+            <span aria-hidden="true" className="whitespace-pre">
+              {"   |   "}
+            </span>
             <a href="#jadwal" className="text-white no-underline" data-testid="header-jadwal-link">
               {labels.headerSchedule}
             </a>
