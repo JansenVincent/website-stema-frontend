@@ -16,16 +16,16 @@ import pelayananSakramen from "../assets/images/pelayanan-sakramen.png";
 import pelayananLiturgi from "../assets/images/pelayanan-liturgi.png";
 import homePengumuman1 from "../assets/images/home-pengumuman-1.png";
 import homePengumuman2 from "../assets/images/home-pengumuman-2.png";
-import cerita01 from "../assets/images/cerita-01.png";
-import cerita02 from "../assets/images/cerita-02.png";
-import cerita03 from "../assets/images/cerita-03.png";
-import cerita04 from "../assets/images/cerita-04.png";
-import cerita05 from "../assets/images/cerita-05.png";
-import cerita06 from "../assets/images/cerita-06.png";
-import cerita07 from "../assets/images/cerita-07.png";
-import cerita08 from "../assets/images/cerita-08.png";
-import cerita09 from "../assets/images/cerita-09.png";
-import cerita10 from "../assets/images/cerita-10.png";
+import homeCerita1 from "../assets/images/home-cerita-1.png";
+import homeCerita2 from "../assets/images/home-cerita-2.png";
+import homeCerita3 from "../assets/images/home-cerita-3.png";
+import homeCerita4 from "../assets/images/home-cerita-4.png";
+import homeCerita5 from "../assets/images/home-cerita-5.png";
+import homeCerita6 from "../assets/images/home-cerita-6.png";
+import homeCerita7 from "../assets/images/home-cerita-7.png";
+import homeCerita8 from "../assets/images/home-cerita-8.png";
+import homeCerita9 from "../assets/images/home-cerita-9.png";
+import homeCerita10 from "../assets/images/home-cerita-10.png";
 
 /**
  * Reserved image filenames. Replace the files in src/assets/images to swap artwork
@@ -49,16 +49,16 @@ export const reservedAssetFilenames = {
   pelayananLiturgi: "pelayanan-liturgi.png",
   announcements: ["home-pengumuman-1.png", "home-pengumuman-2.png"],
   stories: [
-    "cerita-01.png",
-    "cerita-02.png",
-    "cerita-03.png",
-    "cerita-04.png",
-    "cerita-05.png",
-    "cerita-06.png",
-    "cerita-07.png",
-    "cerita-08.png",
-    "cerita-09.png",
-    "cerita-10.png",
+    "home-cerita-1.png",
+    "home-cerita-2.png",
+    "home-cerita-3.png",
+    "home-cerita-4.png",
+    "home-cerita-5.png",
+    "home-cerita-6.png",
+    "home-cerita-7.png",
+    "home-cerita-8.png",
+    "home-cerita-9.png",
+    "home-cerita-10.png",
   ],
 };
 
@@ -79,18 +79,31 @@ function buildAnnouncementSlides(firstSrc, secondSrc) {
   });
 }
 
-const storyImages = [
-  cerita01,
-  cerita02,
-  cerita03,
-  cerita04,
-  cerita05,
-  cerita06,
-  cerita07,
-  cerita08,
-  cerita09,
-  cerita10,
+const storyPhotos = [
+  { src: homeCerita1, filename: "home-cerita-1.png" },
+  { src: homeCerita2, filename: "home-cerita-2.png" },
+  { src: homeCerita3, filename: "home-cerita-3.png" },
+  { src: homeCerita4, filename: "home-cerita-4.png" },
+  { src: homeCerita5, filename: "home-cerita-5.png" },
+  { src: homeCerita6, filename: "home-cerita-6.png" },
+  { src: homeCerita7, filename: "home-cerita-7.png" },
+  { src: homeCerita8, filename: "home-cerita-8.png" },
+  { src: homeCerita9, filename: "home-cerita-9.png" },
+  { src: homeCerita10, filename: "home-cerita-10.png" },
 ];
+
+/**
+ * Build ten story slides from the reserved story photos.
+ * @param {Array<{src: string, filename: string}>} photos Reserved story photos.
+ * @returns {Array<{id: string, src: string, filename: string}>} Slideshow records.
+ */
+function buildStorySlides(photos) {
+  return photos.map((photo, index) => ({
+    id: `cerita-${index + 1}`,
+    src: photo.src,
+    filename: photo.filename,
+  }));
+}
 
 /**
  * Load brand colors from the color asset folder.
@@ -235,11 +248,7 @@ export function getHomePage() {
         bodyKey: "serviceLiturgiBody",
       },
     ],
-    stories: storyImages.map((src, index) => ({
-      id: `cerita-${String(index + 1).padStart(2, "0")}`,
-      src,
-      filename: `cerita-${String(index + 1).padStart(2, "0")}.png`,
-    })),
+    stories: buildStorySlides(storyPhotos),
     scheduleInstagramUrl: "https://instagram.com/stellamarispluit",
     map: {
       destinationUrl: "https://maps.app.goo.gl/a6eFj27oEL7bAvZP9",
