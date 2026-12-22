@@ -14,55 +14,88 @@ export default function SiteFooter({ labels, page }) {
       className="bg-[var(--color-primary-blue)] text-white"
       data-testid="site-footer"
     >
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3 md:gap-8">
         <section>
-          <h2 className="text-lg font-semibold">{labels.footerSecretariat}</h2>
-          <p className="mt-3 text-sm font-semibold">{labels.footerHoursLabel}</p>
-          <p className="text-sm">{labels.footerHoursWeek}</p>
-          <p className="text-sm">{labels.footerHoursSunday}</p>
-          <p className="mt-3 text-sm font-semibold">{labels.footerPhoneLabel}</p>
-          <p className="text-sm">{labels.footerPhone}</p>
-          <h2 className="mt-6 text-lg font-semibold">{labels.footerAddressTitle}</h2>
-          <p className="mt-2 text-sm leading-relaxed">{labels.footerAddress}</p>
+          <h2 className="text-2xl font-medium">{labels.footerSecretariat}</h2>
+
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide">
+            {labels.footerHoursLabel}
+          </p>
+          <p className="mt-1 text-sm font-normal">{labels.footerHoursWeek}</p>
+          <p className="text-sm font-normal">{labels.footerHoursSunday}</p>
+
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide">
+            {labels.footerContactLabel}
+          </p>
+          <p className="mt-1 text-sm font-semibold">{labels.footerPhoneLabel}</p>
+          <p className="text-sm font-normal">{labels.footerPhone}</p>
+          <p className="mt-4 text-sm font-semibold">{labels.footerHotlineLabel}</p>
+          <p className="text-sm font-normal">{labels.footerHotline}</p>
+
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide">
+            {labels.footerLocationLabel}
+          </p>
+          <p className="mt-1 text-sm font-normal leading-relaxed">
+            {labels.footerLocationLine1}
+            <br />
+            {labels.footerLocationLine2}
+          </p>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold">{labels.footerFollow}</h2>
-          <div className="mt-4">
+          <h2 className="text-2xl font-medium">{labels.footerAddressTitle}</h2>
+          <p className="mt-4 text-sm font-normal leading-relaxed">
+            {labels.footerAddressLine1}
+            <br />
+            {labels.footerAddressLine2}
+          </p>
+
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide">
+            {labels.footerRouteLabel}
+          </p>
+          <p className="mt-1 text-sm font-normal">{labels.footerRoute1Name}</p>
+          <p className="text-sm font-normal">{labels.footerRoute1Stop}</p>
+          <p className="mt-4 text-sm font-normal">{labels.footerRoute9Name}</p>
+          <p className="text-sm font-normal">{labels.footerRoute9Stop}</p>
+
+          <h2 className="mt-8 text-2xl font-medium">{labels.footerFollow}</h2>
+          <div className="mt-3">
             <SocialLinks links={page.socialLinks} labels={labels} />
           </div>
-          <p className="mt-6 text-lg font-semibold">{labels.siteTitle}</p>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold">{labels.footerMapTitle}</h2>
+          <div className="flex items-center gap-3">
+            <img
+              src={page.assets.logoWhite}
+              alt=""
+              className="h-16 w-16 object-contain"
+              data-filename="logo-stella-maris-white.png"
+            />
+            <div>
+              <p className="text-xl font-medium leading-tight">{labels.brandName}</p>
+              <p className="mt-1 text-sm font-semibold tracking-[0.14em]">{labels.brandParish}</p>
+            </div>
+          </div>
           <a
             href={page.map.destinationUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 block overflow-hidden rounded-md bg-white"
+            className="mt-5 block overflow-hidden rounded-lg bg-white"
             data-testid="map-link"
+            aria-label={labels.footerMapAlt}
           >
             <iframe
               title={labels.footerMapAlt}
               src={page.map.embedUrl}
-              className="pointer-events-none h-48 w-full border-0"
+              className="pointer-events-none h-52 w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </a>
-          <a
-            href={page.map.destinationUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-3 inline-block text-sm font-semibold text-white underline"
-            data-testid="map-destination"
-          >
-            {labels.footerMapLink}
-          </a>
         </section>
       </div>
-      <div className="border-t border-white/30 px-4 py-4 text-center text-sm">
+      <div className="border-t border-dotted border-white/60 px-4 py-5 text-center text-sm font-normal">
         {labels.footerCopyright}
       </div>
     </footer>
