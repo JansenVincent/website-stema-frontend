@@ -253,6 +253,7 @@ export function getHomePage() {
     ],
     stories: buildStorySlides(storyPhotos),
     scheduleInstagramUrl: "https://instagram.com/stellamarispluit",
+    whatsappUrl: "https://wa.me/6281289424038",
     map: {
       destinationUrl: "https://maps.app.goo.gl/a6eFj27oEL7bAvZP9",
       embedUrl:

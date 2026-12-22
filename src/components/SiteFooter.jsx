@@ -30,7 +30,14 @@ export default function SiteFooter({ labels, page }) {
           <p className="mt-1 text-sm font-semibold">{labels.footerPhoneLabel}</p>
           <p className="text-sm font-normal">{labels.footerPhone}</p>
           <p className="mt-4 text-sm font-semibold">{labels.footerHotlineLabel}</p>
-          <p className="text-sm font-normal">{labels.footerHotline}</p>
+          <a
+            href={page.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm font-normal text-white underline"
+          >
+            {labels.footerHotline}
+          </a>
 
           <p className="mt-6 text-xs font-semibold uppercase tracking-wide">
             {labels.footerLocationLabel}
