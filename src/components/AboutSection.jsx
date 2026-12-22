@@ -46,7 +46,7 @@ export default function AboutSection({ labels, page }) {
           className="h-64 w-full rounded-md object-cover md:h-80"
           data-filename="home-tentang-kami.png"
         />
-        <div>
+        <div className="text-center md:text-left">
           <p className="text-sm font-semibold uppercase tracking-wide text-[var(--color-black)]">
             {labels.aboutKicker}
           </p>

@@ -20,26 +20,26 @@ export default function ServicesSection({ labels, page }) {
         </h2>
 
         <figure className="mx-auto mt-[15px] max-w-4xl text-center">
-          <div className="relative md:px-20">
+          <div className="relative px-10 md:px-20">
             <span
               aria-hidden="true"
-              className="pointer-events-none block text-left text-[200px] leading-none text-[var(--color-primary-blue)] md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2"
+              className="pointer-events-none absolute left-0 top-0 text-[64px] leading-none text-[var(--color-primary-blue)] md:top-1/2 md:-translate-y-1/2 md:text-[200px]"
             >
               “
             </span>
-            <blockquote className="relative z-10 px-2 text-lg leading-relaxed md:px-10 md:text-xl">
+            <blockquote className="relative z-10 px-2 text-center text-lg leading-relaxed md:px-10 md:text-xl">
               {labels.servicesQuoteBefore}
               <b>{labels.servicesQuoteBold}</b>
               {labels.servicesQuoteAfter}
             </blockquote>
             <span
               aria-hidden="true"
-              className="pointer-events-none block text-right text-[200px] leading-none text-[var(--color-primary-blue)] md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2"
+              className="pointer-events-none absolute right-0 top-0 text-[64px] leading-none text-[var(--color-primary-blue)] md:top-1/2 md:-translate-y-1/2 md:text-[200px]"
             >
               ”
             </span>
           </div>
-          <figcaption className="mt-[15px] text-[16px] font-semibold text-[var(--color-primary-label)]">
+          <figcaption className="mt-[15px] text-center text-[16px] font-semibold text-[var(--color-primary-label)]">
             {labels.servicesQuoteSource}
           </figcaption>
         </figure>

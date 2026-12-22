@@ -14,8 +14,8 @@ export default function SiteFooter({ labels, page }) {
       className="bg-[var(--color-primary-blue)] text-white"
       data-testid="site-footer"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3 md:gap-8">
-        <section>
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-12 text-center md:grid md:grid-cols-3 md:items-start md:gap-8 md:text-left">
+        <section className="order-2 w-full md:order-none">
           <h2 className="text-2xl font-medium">{labels.footerSecretariat}</h2>
 
           <p className="mt-6 text-xs font-semibold uppercase tracking-wide">
@@ -49,7 +49,7 @@ export default function SiteFooter({ labels, page }) {
           </p>
         </section>
 
-        <section>
+        <section className="order-3 w-full md:order-none">
           <h2 className="text-2xl font-medium">{labels.footerAddressTitle}</h2>
           <p className="mt-4 text-sm font-normal leading-relaxed">
             {labels.footerAddressLine1}
@@ -66,20 +66,20 @@ export default function SiteFooter({ labels, page }) {
           <p className="text-sm font-normal">{labels.footerRoute9Stop}</p>
 
           <h2 className="mt-8 text-2xl font-medium">{labels.footerFollow}</h2>
-          <div className="mt-3">
+          <div className="mt-3 flex justify-center md:justify-start">
             <SocialLinks links={page.socialLinks} labels={labels} />
           </div>
         </section>
 
-        <section>
-          <div className="flex items-center gap-3">
+        <section className="order-1 flex w-full flex-col items-center md:order-none md:items-stretch">
+          <div className="flex items-center justify-center gap-3 md:justify-start">
             <img
               src={page.assets.logoWhite}
               alt=""
               className="h-16 w-16 object-contain"
               data-filename="logo-stella-maris-white.png"
             />
-            <div>
+            <div className="hidden text-left md:block">
               <p className="text-xl font-medium leading-tight">{labels.brandName}</p>
               <p className="mt-1 text-sm font-semibold tracking-[0.14em]">{labels.brandParish}</p>
             </div>
@@ -88,7 +88,7 @@ export default function SiteFooter({ labels, page }) {
             href={page.map.destinationUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 block overflow-hidden rounded-lg bg-white"
+            className="mt-5 hidden overflow-hidden rounded-lg bg-white md:block"
             data-testid="map-link"
             aria-label={labels.footerMapAlt}
           >
