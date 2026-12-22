@@ -1,7 +1,9 @@
 {
   "primary-blue": "#183897",
   "primary-button": "#3C73DA",
+  "secondary-button": "#FFFFFF",
   "white": "#FFFFFF",
   "primary-label": "#231F20",
-  "black": "#000000"
+  "black": "#000000",
+  "service-card": "#E7E4C5"
 }

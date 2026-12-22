@@ -1,3 +1,5 @@
+import SecondaryButton from "./SecondaryButton.jsx";
+
 /**
  * Quote band and three ministry cards.
  * @param {object} props Component props.
@@ -12,38 +14,53 @@ export default function ServicesSection({ labels, page }) {
       className="home-section flex items-center bg-white px-4 py-16"
       data-testid="pelayanan"
     >
-      <div className="mx-auto w-full max-w-5xl">
-        <figure className="mx-auto max-w-3xl text-center">
-          <blockquote className="text-lg leading-relaxed md:text-xl">
-            “{labels.servicesQuote}”
-          </blockquote>
-          <figcaption className="mt-3 text-sm font-semibold text-[var(--color-primary-blue)]">
+      <div className="mx-auto w-full max-w-6xl">
+        <h2 className="text-center text-[15px] font-semibold tracking-wide text-[var(--color-primary-label)]">
+          {labels.servicesTitle}
+        </h2>
+
+        <figure className="mx-auto mt-[15px] max-w-4xl text-center">
+          <div className="relative md:px-20">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none block text-left text-[200px] leading-none text-[var(--color-primary-blue)] md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2"
+            >
+              “
+            </span>
+            <blockquote className="relative z-10 px-2 text-lg leading-relaxed md:px-10 md:text-xl">
+              {labels.servicesQuoteBefore}
+              <b>{labels.servicesQuoteBold}</b>
+              {labels.servicesQuoteAfter}
+            </blockquote>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none block text-right text-[200px] leading-none text-[var(--color-primary-blue)] md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2"
+            >
+              ”
+            </span>
+          </div>
+          <figcaption className="mt-[15px] text-[16px] font-semibold text-[var(--color-primary-label)]">
             {labels.servicesQuoteSource}
           </figcaption>
         </figure>
 
-        <h2 className="mt-12 text-center text-2xl font-semibold tracking-wide text-[var(--color-primary-blue)] md:text-3xl">
-          {labels.servicesTitle}
-        </h2>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 flex flex-col items-center gap-6 min-[1130px]:flex-row min-[1130px]:justify-center">
           {page.services.map((service) => (
-            <article key={service.id} className="overflow-hidden rounded-md bg-[#f3efe4]">
+            <article key={service.id} className="w-full max-w-[350px] overflow-hidden rounded-md bg-[var(--color-service-card)]">
               <img
                 src={service.image}
                 alt=""
-                className="h-44 w-full object-cover"
+                className="h-[300px] w-full object-cover"
                 data-filename={service.filename}
               />
               <div className="px-4 py-5 text-center">
                 <h3 className="text-lg font-semibold">{labels[service.titleKey]}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{labels[service.bodyKey]}</p>
-                <a
+                <SecondaryButton
+                  className="mt-4"
+                  label={labels.serviceButton}
                   href="#pelayanan"
-                  className="mt-4 inline-flex rounded bg-white px-4 py-2 text-sm font-semibold text-[var(--color-primary-blue)] no-underline"
-                >
-                  {labels.serviceButton}
-                </a>
+                />
               </div>
             </article>
           ))}

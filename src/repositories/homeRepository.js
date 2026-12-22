@@ -214,18 +214,18 @@ export function getHomePage() {
     announcements: buildAnnouncementSlides(homePengumuman1, homePengumuman2),
     services: [
       {
-        id: "pastoral",
-        image: pelayananPastoral,
-        filename: "pelayanan-pastoral.png",
-        titleKey: "servicePastoralTitle",
-        bodyKey: "servicePastoralBody",
-      },
-      {
         id: "sakramen",
         image: pelayananSakramen,
         filename: "pelayanan-sakramen.png",
         titleKey: "serviceSakramenTitle",
         bodyKey: "serviceSakramenBody",
+      },
+      {
+        id: "pastoral",
+        image: pelayananPastoral,
+        filename: "pelayanan-pastoral.png",
+        titleKey: "servicePastoralTitle",
+        bodyKey: "servicePastoralBody",
       },
       {
         id: "liturgi",
