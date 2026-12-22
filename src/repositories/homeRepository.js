@@ -17,6 +17,14 @@ import pelayananSakramen from "../assets/images/pelayanan-sakramen.png";
 import pelayananLiturgi from "../assets/images/pelayanan-liturgi.png";
 import homePengumuman1 from "../assets/images/home-pengumuman-1.png";
 import homePengumuman2 from "../assets/images/home-pengumuman-2.png";
+import homePengumuman3 from "../assets/images/home-pengumuman-3.png";
+import homePengumuman4 from "../assets/images/home-pengumuman-4.png";
+import homePengumuman5 from "../assets/images/home-pengumuman-5.png";
+import homePengumuman6 from "../assets/images/home-pengumuman-6.png";
+import homePengumuman7 from "../assets/images/home-pengumuman-7.png";
+import homePengumuman8 from "../assets/images/home-pengumuman-8.png";
+import homePengumuman9 from "../assets/images/home-pengumuman-9.png";
+import homePengumuman10 from "../assets/images/home-pengumuman-10.png";
 import homeCerita1 from "../assets/images/home-cerita-1.png";
 import homeCerita2 from "../assets/images/home-cerita-2.png";
 import homeCerita3 from "../assets/images/home-cerita-3.png";
@@ -49,7 +57,18 @@ export const reservedAssetFilenames = {
   pelayananPastoral: "pelayanan-pastoral.png",
   pelayananSakramen: "pelayanan-sakramen.png",
   pelayananLiturgi: "pelayanan-liturgi.png",
-  announcements: ["home-pengumuman-1.png", "home-pengumuman-2.png"],
+  announcements: [
+    "home-pengumuman-1.png",
+    "home-pengumuman-2.png",
+    "home-pengumuman-3.png",
+    "home-pengumuman-4.png",
+    "home-pengumuman-5.png",
+    "home-pengumuman-6.png",
+    "home-pengumuman-7.png",
+    "home-pengumuman-8.png",
+    "home-pengumuman-9.png",
+    "home-pengumuman-10.png",
+  ],
   stories: [
     "home-cerita-1.png",
     "home-cerita-2.png",
@@ -64,21 +83,30 @@ export const reservedAssetFilenames = {
   ],
 };
 
+const announcementPosters = [
+  { src: homePengumuman1, filename: "home-pengumuman-1.png" },
+  { src: homePengumuman2, filename: "home-pengumuman-2.png" },
+  { src: homePengumuman3, filename: "home-pengumuman-3.png" },
+  { src: homePengumuman4, filename: "home-pengumuman-4.png" },
+  { src: homePengumuman5, filename: "home-pengumuman-5.png" },
+  { src: homePengumuman6, filename: "home-pengumuman-6.png" },
+  { src: homePengumuman7, filename: "home-pengumuman-7.png" },
+  { src: homePengumuman8, filename: "home-pengumuman-8.png" },
+  { src: homePengumuman9, filename: "home-pengumuman-9.png" },
+  { src: homePengumuman10, filename: "home-pengumuman-10.png" },
+];
+
 /**
- * Build ten announcement slides that alternate the two reserved posters.
- * @param {string} firstSrc URL for home-pengumuman-1.
- * @param {string} secondSrc URL for home-pengumuman-2.
+ * Build announcement slides from the reserved posters.
+ * @param {Array<{src: string, filename: string}>} posters Reserved announcement posters.
  * @returns {Array<{id: string, src: string, filename: string}>} Slideshow records.
  */
-function buildAnnouncementSlides(firstSrc, secondSrc) {
-  return Array.from({ length: 10 }, (_, index) => {
-    const useFirst = index % 2 === 0;
-    return {
-      id: `pengumuman-${index + 1}`,
-      src: useFirst ? firstSrc : secondSrc,
-      filename: useFirst ? "home-pengumuman-1.png" : "home-pengumuman-2.png",
-    };
-  });
+function buildAnnouncementSlides(posters) {
+  return posters.map((poster, index) => ({
+    id: `pengumuman-${index + 1}`,
+    src: poster.src,
+    filename: poster.filename,
+  }));
 }
 
 const storyPhotos = [
@@ -227,7 +255,7 @@ export function getHomePage() {
         ],
       },
     ],
-    announcements: buildAnnouncementSlides(homePengumuman1, homePengumuman2),
+    announcements: buildAnnouncementSlides(announcementPosters),
     services: [
       {
         id: "sakramen",
