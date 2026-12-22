@@ -78,7 +78,7 @@ export default function AnnouncementCarousel({ labels, page }) {
                   key={slide.id}
                   src={slide.src}
                   alt={`${labels.announcementSlide} ${slideIndex + 1}`}
-                  className="h-56 w-full shrink-0 object-cover md:h-80"
+                  className="h-auto w-full shrink-0 object-contain"
                   data-filename={slide.filename}
                 />
               ))}

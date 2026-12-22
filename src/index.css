@@ -118,4 +118,8 @@ body {
   .home-section {
     min-height: calc(100svh - var(--site-header-height) - var(--section-peek));
   }
+
+  .home-section.home-section-compact {
+    min-height: 0;
+  }
 }

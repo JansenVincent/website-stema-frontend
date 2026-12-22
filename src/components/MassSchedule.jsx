@@ -58,7 +58,7 @@ export default function MassSchedule({ labels, page }) {
             </article>
           ))}
         </div>
-        <div className="mx-auto mt-8 max-w-2xl text-sm text-[var(--color-primary-label)]">
+        <div className="mx-auto mt-12 max-w-2xl text-sm text-[var(--color-primary-label)]">
           <p>
             <b>{labels.scheduleConfessionTitle}</b> {labels.scheduleConfessionBody}
           </p>

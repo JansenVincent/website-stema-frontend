@@ -14,9 +14,8 @@ import iconRight from "../assets/images/icon-right-type1.png";
 import pelayananPastoral from "../assets/images/pelayanan-pastoral.png";
 import pelayananSakramen from "../assets/images/pelayanan-sakramen.png";
 import pelayananLiturgi from "../assets/images/pelayanan-liturgi.png";
-import pengumuman1 from "../assets/images/pengumuman-mingguan-1.png";
-import pengumuman2 from "../assets/images/pengumuman-mingguan-2.png";
-import pengumuman3 from "../assets/images/pengumuman-mingguan-3.png";
+import homePengumuman1 from "../assets/images/home-pengumuman-1.png";
+import homePengumuman2 from "../assets/images/home-pengumuman-2.png";
 import cerita01 from "../assets/images/cerita-01.png";
 import cerita02 from "../assets/images/cerita-02.png";
 import cerita03 from "../assets/images/cerita-03.png";
@@ -48,11 +47,7 @@ export const reservedAssetFilenames = {
   pelayananPastoral: "pelayanan-pastoral.png",
   pelayananSakramen: "pelayanan-sakramen.png",
   pelayananLiturgi: "pelayanan-liturgi.png",
-  announcements: [
-    "pengumuman-mingguan-1.png",
-    "pengumuman-mingguan-2.png",
-    "pengumuman-mingguan-3.png",
-  ],
+  announcements: ["home-pengumuman-1.png", "home-pengumuman-2.png"],
   stories: [
     "cerita-01.png",
     "cerita-02.png",
@@ -66,6 +61,23 @@ export const reservedAssetFilenames = {
     "cerita-10.png",
   ],
 };
+
+/**
+ * Build ten announcement slides that alternate the two reserved posters.
+ * @param {string} firstSrc URL for home-pengumuman-1.
+ * @param {string} secondSrc URL for home-pengumuman-2.
+ * @returns {Array<{id: string, src: string, filename: string}>} Slideshow records.
+ */
+function buildAnnouncementSlides(firstSrc, secondSrc) {
+  return Array.from({ length: 10 }, (_, index) => {
+    const useFirst = index % 2 === 0;
+    return {
+      id: `pengumuman-${index + 1}`,
+      src: useFirst ? firstSrc : secondSrc,
+      filename: useFirst ? "home-pengumuman-1.png" : "home-pengumuman-2.png",
+    };
+  });
+}
 
 const storyImages = [
   cerita01,
@@ -199,11 +211,7 @@ export function getHomePage() {
         ],
       },
     ],
-    announcements: [
-      { id: "pengumuman-1", src: pengumuman1, filename: "pengumuman-mingguan-1.png" },
-      { id: "pengumuman-2", src: pengumuman2, filename: "pengumuman-mingguan-2.png" },
-      { id: "pengumuman-3", src: pengumuman3, filename: "pengumuman-mingguan-3.png" },
-    ],
+    announcements: buildAnnouncementSlides(homePengumuman1, homePengumuman2),
     services: [
       {
         id: "pastoral",
