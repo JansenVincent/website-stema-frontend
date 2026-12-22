@@ -1,3 +1,5 @@
+import PrimaryButton from "./PrimaryButton.jsx";
+
 /**
  * Three-column Mass schedule: daily, weekly, and language Masses.
  * @param {object} props Component props.
@@ -48,18 +50,31 @@ export default function MassSchedule({ labels, page }) {
                   </div>
                 ))}
               </dl>
+              {column.noteKey ? (
+                <p className="mt-3 text-left text-xs text-[var(--color-primary-label)] md:text-sm">
+                  {labels[column.noteKey]}
+                </p>
+              ) : null}
             </article>
           ))}
         </div>
-        <p className="mx-auto mt-8 max-w-2xl text-sm text-[var(--color-primary-label)]">
-          {labels.scheduleNote}
-        </p>
-        <a
-          href="#jadwal"
-          className="mt-6 inline-flex rounded bg-[var(--color-primary-blue)] px-6 py-2 text-sm font-semibold text-white no-underline"
-        >
-          {labels.scheduleButton}
-        </a>
+        <div className="mx-auto mt-8 max-w-2xl text-sm text-[var(--color-primary-label)]">
+          <p>
+            <b>{labels.scheduleConfessionTitle}</b> {labels.scheduleConfessionBody}
+          </p>
+          <p className="mt-3">
+            {labels.scheduleNote}
+            <br />
+            {labels.scheduleNoteInstagram}
+          </p>
+        </div>
+        <PrimaryButton
+          className="mt-6"
+          label={labels.scheduleButton}
+          href={page.scheduleInstagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        />
       </div>
     </section>
   );

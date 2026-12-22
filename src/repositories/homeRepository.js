@@ -176,12 +176,14 @@ export function getHomePage() {
         rows: [
           { labelKey: "scheduleDailyWeekday", time: "05.55" },
           { labelKey: "scheduleDailyFriday", time: "05.55, 12.00, 19.00" },
+          { labelKey: "scheduleDivineMercy", time: "19.00" },
         ],
       },
       {
         id: "mingguan",
         titleKey: "scheduleWeekly",
         icon: iconJadwalMinggu,
+        noteKey: "scheduleWeeklyNote",
         rows: [
           { labelKey: "scheduleSaturday", time: "17.00" },
           { labelKey: "scheduleSunday", time: "08.00, 10.30, 17.00" },
@@ -230,6 +232,7 @@ export function getHomePage() {
       src,
       filename: `cerita-${String(index + 1).padStart(2, "0")}.png`,
     })),
+    scheduleInstagramUrl: "https://instagram.com/stellamarispluit",
     map: {
       destinationUrl: "https://maps.app.goo.gl/a6eFj27oEL7bAvZP9",
       embedUrl:
