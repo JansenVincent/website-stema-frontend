@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 /**
  * Ten-slide story carousel. Five photos stay visible, with the center slide emphasized.
+ * Clicking a photo opens the same fullscreen viewer used by weekly announcements.
  * @param {object} props Component props.
  * @param {Record<string, string>} props.labels Localized labels.
  * @param {object} props.page Homepage data.
@@ -11,6 +12,8 @@ export default function StoryCarousel({ labels, page }) {
   const slides = page.stories;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [overlayTop, setOverlayTop] = useState(0);
 
   /**
    * Show the previous story slide.
@@ -53,20 +56,120 @@ export default function StoryCarousel({ labels, page }) {
     return "hidden h-[140px] w-[140px] lg:block lg:h-[160px] lg:w-[160px]";
   }
 
+  /**
+   * Open the clicked story photo in fullscreen image mode.
+   * @param {number} offset Distance of the clicked photo from the current slide.
+   * @returns {void}
+   */
+  function openFullscreen(offset) {
+    setIndex((index + offset + slides.length) % slides.length);
+    setFullscreen(true);
+  }
+
+  /**
+   * Close fullscreen image mode and return to the page.
+   * @returns {void}
+   */
+  function closeFullscreen() {
+    setFullscreen(false);
+  }
+
+  /**
+   * Keep arrow clicks from closing the fullscreen viewer.
+   * @param {import("react").MouseEvent<HTMLButtonElement>} event Click event.
+   * @param {() => void} moveSlide Slide change handler.
+   * @returns {void}
+   */
+  function handleFullscreenArrow(event, moveSlide) {
+    event.stopPropagation();
+    moveSlide();
+  }
+
   useEffect(() => {
-    if (paused || slides.length < 2) {
+    if (paused || fullscreen || slides.length < 2) {
       return undefined;
     }
-    const timer = window.setInterval(() => {
+
+    /**
+     * Advance the carousel to the next story slide.
+     * @returns {void}
+     */
+    function advanceSlide() {
       setIndex((current) => (current + 1) % slides.length);
-    }, 4500);
+    }
+
+    const timer = window.setInterval(advanceSlide, 4500);
     return () => window.clearInterval(timer);
-  }, [paused, slides.length]);
+  }, [paused, fullscreen, slides.length]);
+
+  useEffect(() => {
+    /**
+     * Lock page scroll while the story photo is shown fullscreen.
+     * @returns {void|(() => void)} Cleanup restores page scrolling.
+     */
+    function lockPageScroll() {
+      if (!fullscreen) {
+        return undefined;
+      }
+
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      /**
+       * Restore the page overflow that was active before fullscreen opened.
+       * @returns {void}
+       */
+      function restorePageScroll() {
+        document.body.style.overflow = previousOverflow;
+      }
+
+      return restorePageScroll;
+    }
+
+    return lockPageScroll();
+  }, [fullscreen]);
+
+  useEffect(() => {
+    /**
+     * Place the fullscreen viewer directly under the site header.
+     * @returns {void|(() => void)} Cleanup removes the resize listener.
+     */
+    function alignOverlayToHeader() {
+      if (!fullscreen) {
+        return undefined;
+      }
+
+      /**
+       * Match the overlay top edge to the bottom of the site header.
+       * @returns {void}
+       */
+      function syncOverlayTop() {
+        const header = document.querySelector('[data-testid="site-header"]');
+        setOverlayTop(header ? header.getBoundingClientRect().bottom : 0);
+      }
+
+      syncOverlayTop();
+      window.addEventListener("resize", syncOverlayTop);
+
+      /**
+       * Stop tracking header position after fullscreen closes.
+       * @returns {void}
+       */
+      function stopSyncingOverlayTop() {
+        window.removeEventListener("resize", syncOverlayTop);
+      }
+
+      return stopSyncingOverlayTop;
+    }
+
+    return alignOverlayToHeader();
+  }, [fullscreen]);
 
   const visible = [-2, -1, 0, 1, 2].map((offset) => ({
     offset,
     slide: slideAt(offset),
   }));
+  const currentSlide = slides[index];
 
   return (
     <section
@@ -103,14 +206,21 @@ export default function StoryCarousel({ labels, page }) {
             {visible.map(({ offset, slide }) => {
               const isCenter = offset === 0;
               return (
-                <img
+                <button
                   key={`${slide.id}-${offset}`}
-                  src={slide.src}
-                  alt={`${labels.storiesSlide} ${slide.filename}`}
-                  className={`rounded-xl object-cover transition-all duration-500 ${photoClass(offset)}`}
-                  data-filename={slide.filename}
-                  data-active={isCenter ? "true" : "false"}
-                />
+                  type="button"
+                  className={`shrink-0 cursor-zoom-in overflow-hidden rounded-xl p-0 ${photoClass(offset)}`}
+                  aria-label={labels.storiesOpen}
+                  onClick={() => openFullscreen(offset)}
+                >
+                  <img
+                    src={slide.src}
+                    alt={`${labels.storiesSlide} ${slide.filename}`}
+                    className="h-full w-full object-cover transition-all duration-500"
+                    data-filename={slide.filename}
+                    data-active={isCenter ? "true" : "false"}
+                  />
+                </button>
               );
             })}
           </div>
@@ -146,6 +256,55 @@ export default function StoryCarousel({ labels, page }) {
           ))}
         </div>
       </div>
+
+      {fullscreen && currentSlide ? (
+        <div
+          className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center bg-black/90 px-2"
+          style={{ top: overlayTop }}
+          onClick={closeFullscreen}
+          data-testid="story-fullscreen"
+        >
+          <button
+            type="button"
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2"
+            aria-label={labels.storiesPrev}
+            onClick={(event) => handleFullscreenArrow(event, showPrevious)}
+          >
+            <img
+              src={page.assets.iconLeft}
+              alt=""
+              className="h-10 w-10 object-contain"
+              data-filename="icon-left-type1.png"
+            />
+          </button>
+          <button
+            type="button"
+            className="flex h-full w-full cursor-zoom-out items-center justify-center"
+            aria-label={labels.storiesClose}
+            onClick={closeFullscreen}
+          >
+            <img
+              src={currentSlide.src}
+              alt={`${labels.storiesSlide} ${index + 1}`}
+              className="h-auto max-h-full w-full cursor-zoom-out object-contain"
+              data-filename={currentSlide.filename}
+            />
+          </button>
+          <button
+            type="button"
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2"
+            aria-label={labels.storiesNext}
+            onClick={(event) => handleFullscreenArrow(event, showNext)}
+          >
+            <img
+              src={page.assets.iconRight}
+              alt=""
+              className="h-10 w-10 object-contain"
+              data-filename="icon-right-type1.png"
+            />
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }
