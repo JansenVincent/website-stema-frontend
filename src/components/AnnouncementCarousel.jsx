@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 /**
- * Sideways auto-swiping weekly announcement carousel.
+ * Sideways auto-swiping weekly announcement carousel with a fullscreen viewer.
  * @param {object} props Component props.
  * @param {Record<string, string>} props.labels Localized labels.
  * @param {object} props.page Homepage data.
@@ -10,8 +10,8 @@ import { useEffect, useState } from "react";
 export default function AnnouncementCarousel({ labels, page }) {
   const slides = page.announcements;
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
+  const [fullscreen, setFullscreen] = useState(false);
+  const [overlayTop, setOverlayTop] = useState(0);
 
   /**
    * Move to the previous announcement, wrapping to the last slide.
@@ -29,15 +29,114 @@ export default function AnnouncementCarousel({ labels, page }) {
     setIndex((current) => (current + 1) % slides.length);
   }
 
+  /**
+   * Open the current announcement in fullscreen image mode.
+   * @returns {void}
+   */
+  function openFullscreen() {
+    setFullscreen(true);
+  }
+
+  /**
+   * Close fullscreen image mode and return to the page.
+   * @returns {void}
+   */
+  function closeFullscreen() {
+    setFullscreen(false);
+  }
+
+  /**
+   * Keep arrow clicks from closing the fullscreen viewer.
+   * @param {import("react").MouseEvent<HTMLButtonElement>} event Click event.
+   * @param {() => void} moveSlide Slide change handler.
+   * @returns {void}
+   */
+  function handleFullscreenArrow(event, moveSlide) {
+    event.stopPropagation();
+    moveSlide();
+  }
+
   useEffect(() => {
-    if (paused || slides.length < 2) {
+    if (fullscreen || slides.length < 2) {
       return undefined;
     }
-    const timer = window.setInterval(() => {
+
+    /**
+     * Advance the carousel to the next announcement.
+     * @returns {void}
+     */
+    function advanceSlide() {
       setIndex((current) => (current + 1) % slides.length);
-    }, 4500);
+    }
+
+    const timer = window.setInterval(advanceSlide, 4500);
     return () => window.clearInterval(timer);
-  }, [paused, slides.length]);
+  }, [fullscreen, slides.length]);
+
+  useEffect(() => {
+    /**
+     * Lock page scroll while the announcement is shown fullscreen.
+     * @returns {void|(() => void)} Cleanup restores page scrolling.
+     */
+    function lockPageScroll() {
+      if (!fullscreen) {
+        return undefined;
+      }
+
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      /**
+       * Restore the page overflow that was active before fullscreen opened.
+       * @returns {void}
+       */
+      function restorePageScroll() {
+        document.body.style.overflow = previousOverflow;
+      }
+
+      return restorePageScroll;
+    }
+
+    return lockPageScroll();
+  }, [fullscreen]);
+
+  useEffect(() => {
+    /**
+     * Place the fullscreen viewer directly under the site header.
+     * @returns {void|(() => void)} Cleanup removes the resize listener.
+     */
+    function alignOverlayToHeader() {
+      if (!fullscreen) {
+        return undefined;
+      }
+
+      /**
+       * Match the overlay top edge to the bottom of the site header.
+       * @returns {void}
+       */
+      function syncOverlayTop() {
+        const header = document.querySelector('[data-testid="site-header"]');
+        setOverlayTop(header ? header.getBoundingClientRect().bottom : 0);
+      }
+
+      syncOverlayTop();
+      window.addEventListener("resize", syncOverlayTop);
+
+      /**
+       * Stop tracking header position after fullscreen closes.
+       * @returns {void}
+       */
+      function stopSyncingOverlayTop() {
+        window.removeEventListener("resize", syncOverlayTop);
+      }
+
+      return stopSyncingOverlayTop;
+    }
+
+    return alignOverlayToHeader();
+  }, [fullscreen]);
+
+  const currentSlide = slides[index];
 
   return (
     <section
@@ -54,10 +153,7 @@ export default function AnnouncementCarousel({ labels, page }) {
             type="button"
             className="shrink-0"
             aria-label={labels.announcementPrev}
-            onClick={() => {
-              setPaused(true);
-              showPrevious();
-            }}
+            onClick={showPrevious}
           >
             <img
               src={page.assets.iconLeft}
@@ -74,13 +170,20 @@ export default function AnnouncementCarousel({ labels, page }) {
               data-index={index}
             >
               {slides.map((slide, slideIndex) => (
-                <img
+                <button
                   key={slide.id}
-                  src={slide.src}
-                  alt={`${labels.announcementSlide} ${slideIndex + 1}`}
-                  className="h-auto w-full shrink-0 object-contain"
-                  data-filename={slide.filename}
-                />
+                  type="button"
+                  className="w-full shrink-0 cursor-zoom-in"
+                  aria-label={labels.announcementOpen}
+                  onClick={openFullscreen}
+                >
+                  <img
+                    src={slide.src}
+                    alt={`${labels.announcementSlide} ${slideIndex + 1}`}
+                    className="h-auto w-full object-contain"
+                    data-filename={slide.filename}
+                  />
+                </button>
               ))}
             </div>
           </div>
@@ -88,10 +191,7 @@ export default function AnnouncementCarousel({ labels, page }) {
             type="button"
             className="shrink-0"
             aria-label={labels.announcementNext}
-            onClick={() => {
-              setPaused(true);
-              showNext();
-            }}
+            onClick={showNext}
           >
             <img
               src={page.assets.iconRight}
@@ -113,6 +213,55 @@ export default function AnnouncementCarousel({ labels, page }) {
           ))}
         </div>
       </div>
+
+      {fullscreen && currentSlide ? (
+        <div
+          className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center bg-black/90 px-2"
+          style={{ top: overlayTop }}
+          onClick={closeFullscreen}
+          data-testid="announcement-fullscreen"
+        >
+          <button
+            type="button"
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2"
+            aria-label={labels.announcementPrev}
+            onClick={(event) => handleFullscreenArrow(event, showPrevious)}
+          >
+            <img
+              src={page.assets.iconLeft}
+              alt=""
+              className="h-10 w-10 object-contain"
+              data-filename="icon-left-type1.png"
+            />
+          </button>
+          <button
+            type="button"
+            className="flex h-full w-full cursor-zoom-out items-center justify-center"
+            aria-label={labels.announcementClose}
+            onClick={closeFullscreen}
+          >
+            <img
+              src={currentSlide.src}
+              alt={`${labels.announcementSlide} ${index + 1}`}
+              className="h-auto max-h-full w-full cursor-zoom-out object-contain"
+              data-filename={currentSlide.filename}
+            />
+          </button>
+          <button
+            type="button"
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2"
+            aria-label={labels.announcementNext}
+            onClick={(event) => handleFullscreenArrow(event, showNext)}
+          >
+            <img
+              src={page.assets.iconRight}
+              alt=""
+              className="h-10 w-10 object-contain"
+              data-filename="icon-right-type1.png"
+            />
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }
